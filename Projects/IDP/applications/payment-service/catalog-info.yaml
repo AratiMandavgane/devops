@@ -1,0 +1,18 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: payment-service
+  title: Payment Service
+  description: FastAPI-based payment service used in the IDP demonstration
+  annotations:
+    github.com/project-slug: AratiMandavgane/devops
+    backstage.io/source-location: url:https://github.com/AratiMandavgane/devops/tree/master/Projects/IDP/applications/payment-service
+  links:
+    - url: https://github.com/AratiMandavgane/devops
+      title: GitHub Repository
+      icon: github
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/platform-finance
+  system: payment-platform
