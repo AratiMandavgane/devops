@@ -1,0 +1,21 @@
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: platform-finance
+  title: Platform-finance
+  description: Team responsible for Platform Hub and its services
+spec:
+  type: team
+  children: []
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: payment-platform
+  title: Payment Platform
+  description: Platform system containing payment-related services
+spec:
+  owner: group:default/platform-finance
+

@@ -1,0 +1,92 @@
+
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+
+metadata:
+  name: fastapi-service-template
+  title: FastAPI Service
+  description: Create a standardized Python FastAPI microservice
+  tags:
+    - python
+    - fastapi
+    - backend
+
+spec:
+  owner: group:default/platform-finance
+  type: service
+
+  parameters:
+    - title: Service Information
+      required:
+        - name
+        - description
+        - owner
+      properties:
+        name:
+          title: Service Name
+          type: string
+          description: Unique name for your service
+          ui:field: EntityNamePicker
+          ui:autofocus: true
+
+        description:
+          title: Service Description
+          type: string
+          description: Briefly describe what this service does
+
+        owner:
+          title: Service Owner
+          type: string
+          description: Team responsible for this service
+          ui:field: OwnerPicker
+          ui:options:
+            allowedKinds:
+              - Group
+
+    - title: GitHub Repository
+      required:
+        - repoUrl
+      properties:
+        repoUrl:
+          title: Repository Location
+          type: string
+          ui:field: RepoUrlPicker
+          ui:options:
+            allowedHosts:
+              - github.com
+            allowedOwners:
+              - AratiMandavgane
+
+  steps:
+    - id: fetch-base
+      name: Generate FastAPI Project
+      action: fetch:template
+      input:
+        url: ./content
+        values:
+          name: ${{ parameters.name }}
+          description: ${{ parameters.description }}
+          owner: ${{ parameters.owner }}
+
+    - id: publish
+      name: Publish to GitHub
+      action: publish:github
+      input:
+        description: ${{ parameters.description }}
+        repoUrl: ${{ parameters.repoUrl }}
+        defaultBranch: main
+
+    - id: register
+      name: Register in Backstage Catalog
+      action: catalog:register
+      input:
+        repoContentsUrl: ${{ steps['publish'].output.repoContentsUrl }}
+        catalogInfoPath: /catalog-info.yaml
+
+  output:
+    links:
+      - title: GitHub Repository
+        url: ${{ steps['publish'].output.remoteUrl }}
+      - title: Open in Software Catalog
+        icon: catalog
+        entityRef: ${{ steps['register'].output.entityRef }}
