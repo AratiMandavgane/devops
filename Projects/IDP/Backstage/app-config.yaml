@@ -117,7 +117,7 @@ backend:
   database:
     client: better-sqlite3
     connection:
-      directory: /home/ubuntu/platform-engineering/idp-portal/data/backstage.db
+      directory: /home/ubuntu/devops/Projects/IDP/Backstage/data/backstage.db
   # see https://backstage.io/docs/ai/mcp-actions#actions-configuration for more details
   actions:
     pluginSources:
