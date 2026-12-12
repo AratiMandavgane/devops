@@ -25,7 +25,7 @@ spec:
 
       containers:
         - name: idp-cicd-api-again
-          image: ghcr.io/aratimandavgane/idp-cicd-api-again:f7054b202fe79a3b4de6115955f2db3ea9859703
+          image: ghcr.io/aratimandavgane/idp-cicd-api-again:d005185e135b8c1e2eabe22ac6a289ed23a7e32c
           imagePullPolicy: IfNotPresent
 
           ports:
