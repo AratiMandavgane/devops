@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: idp-cicd-api-again
+  namespace: argocd
+
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/AratiMandavgane/devops.git
+    targetRevision: master
+    path: Projects/IDP/gitops/applications/idp-cicd-api-again/dev
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: idp-cicd-api-again-dev
+
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true

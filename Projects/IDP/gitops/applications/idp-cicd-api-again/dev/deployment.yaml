@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: idp-cicd-api-again
+  namespace: idp-cicd-api-again-dev
+  labels:
+    app: idp-cicd-api-again
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: idp-cicd-api-again
+
+  template:
+    metadata:
+      labels:
+        app: idp-cicd-api-again
+
+    spec:
+      imagePullSecrets:
+        - name: ghcr-secret
+
+      containers:
+        - name: idp-cicd-api-again
+          image: ghcr.io/aratimandavgane/idp-cicd-api-again:42b2a67f20f425d378d91f653781f954ee9ec338
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20

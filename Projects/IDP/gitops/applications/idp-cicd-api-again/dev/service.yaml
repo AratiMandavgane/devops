@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: idp-cicd-api-again
+  namespace: idp-cicd-api-again-dev
+  labels:
+    app: idp-cicd-api-again
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: idp-cicd-api-again
+
+  ports:
+    - name: http
+      protocol: TCP
+      port: 8000
+      targetPort: 8000
