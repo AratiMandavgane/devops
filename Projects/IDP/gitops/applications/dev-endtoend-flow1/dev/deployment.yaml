@@ -17,7 +17,7 @@ spec:
         - name: ghcr-secret
       containers:
         - name: dev-endtoend-flow1
-          image: ghcr.io/aratimandavgane/dev-endtoend-flow1:9046c838cea55738f5a99f11316cec5ad51e988c
+          image: ghcr.io/aratimandavgane/dev-endtoend-flow1:e2658587ced97b0bb95e79e12eae5aa94b85ae80
           ports:
             - containerPort: 8000
           resources:
