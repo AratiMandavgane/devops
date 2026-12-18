@@ -78,6 +78,12 @@ spec:
         repoUrl: ${{ parameters.repoUrl }}
         defaultBranch: main
 
+    - id: configure-secrets
+      name: Configure GitHub Actions secrets
+      action: idp:github:configure-repository-secrets
+      input:
+        repoUrl: ${{ steps['publish'].output.remoteUrl }}
+
     - id: register
       name: Register in Backstage Catalog
       action: catalog:register
