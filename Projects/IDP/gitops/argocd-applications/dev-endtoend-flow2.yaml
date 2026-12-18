@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: dev-endtoend-flow2
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/AratiMandavgane/devops.git
+    targetRevision: master
+    path: Projects/IDP/gitops/applications/dev-endtoend-flow2/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: dev-endtoend-flow2-dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
