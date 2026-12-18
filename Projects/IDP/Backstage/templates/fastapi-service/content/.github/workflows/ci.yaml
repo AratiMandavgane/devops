@@ -306,3 +306,9 @@ jobs:
             git commit -m "Deploy ${GITHUB_REPOSITORY##*/} ${GITHUB_SHA}"
             git push origin master
           fi
+      - name: Verify GHCR token length
+        env:
+          GHCR_READ_TOKEN: ${{ secrets.GHCR_READ_TOKEN }}
+        run: |
+          printf 'GHCR token length: '
+          printf '%s' "$GHCR_READ_TOKEN" | wc -c
