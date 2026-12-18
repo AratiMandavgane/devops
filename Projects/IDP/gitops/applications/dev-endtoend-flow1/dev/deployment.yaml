@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dev-endtoend-flow1
+  namespace: dev-endtoend-flow1-dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dev-endtoend-flow1
+  template:
+    metadata:
+      labels:
+        app: dev-endtoend-flow1
+    spec:
+      imagePullSecrets:
+        - name: ghcr-secret
+      containers:
+        - name: dev-endtoend-flow1
+          image: ghcr.io/aratimandavgane/dev-endtoend-flow1:9046c838cea55738f5a99f11316cec5ad51e988c
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
