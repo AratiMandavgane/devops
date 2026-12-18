@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: payment-service
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/AratiMandavgane/devops.git
+    targetRevision: master
+    path: Projects/IDP/gitops/applications/payment-service/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: payment-service-dev
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true

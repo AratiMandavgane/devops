@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: idp-root
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/AratiMandavgane/devops.git
+    targetRevision: master
+    path: Projects/IDP/gitops/argocd-applications
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: false
+      selfHeal: true
